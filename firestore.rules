@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // For now, allow all authenticated users to read/write
+    // This is a temporary rule for development/testing
+    // In production, implement proper role-based access control
+    
+    match /{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}
